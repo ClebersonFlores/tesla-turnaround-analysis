@@ -1,165 +1,181 @@
+# Tesla Financial Turnaround Analysis (2008–2023)
 
-# Tesla Turnaround Analysis (2008–2023)
-
-This project analyzes the financial transformation of Tesla after the 2008 financial crisis through 2023.
-
-The objective is to explore revenue growth, profitability evolution, and the relationship between financial performance and stock price.
-
-The project implements a data processing pipeline in Python followed by exploratory data analysis and visualization.
+> A data engineering and analysis project that tracks Tesla's financial transformation — from near-bankruptcy in 2008 to becoming one of the world's most valuable automakers by 2023.
 
 ---
 
-## Project Structure
+##  What This Project Does
 
+This project builds a **Python data pipeline** that processes raw Tesla financial and stock market data, then produces:
 
-tesla-turnaround-analysis
+- Cleaned, analysis-ready datasets
+- Interactive visualizations using **Plotly**
+- Exploratory analysis in a **Jupyter Notebook**
+- A business intelligence dashboard in **Power BI**
+
+Key questions answered:
+
+- How did Tesla's revenue evolve from 2008 to 2023?
+- When did Tesla become consistently profitable?
+- What is the relationship between revenue growth and stock price?
+
+---
+
+##  Project Structure
+
+```
+tesla-turnaround-analysis/
 │
-├── data_processed/
+├── data_raw/                        # Source data (untouched)
+│   ├── tesla_financials_raw.csv     # Raw financial statements
+│   └── tesla_stock.csv              # Raw daily stock price data
+│
+├── data_processed/                  # Output of the pipeline
 │   ├── tesla_financials_processed.csv
 │   └── tesla_stock_yearly.csv
 │
-├── data_raw/
-│   ├── tesla_financials_raw.csv
-│   └── tesla_stock.csv
-│
-├── images/
-│   ├── revenue.png
-│   ├── revenue_growth.png
-│   ├── profitability_margins.png
-│   ├── profit_turnaround.png
-│   ├── revenue_vs_stock.png
-│   └── powerbi_dashboard.png
-│
-├── notebooks/
-│   └── tesla_analysis.ipynb
-│
 ├── src/
 │   └── data/
-│       ├── financials_processing.py
-│       └── pipeline.py
+│       ├── pipeline.py              # Pipeline entry point — run this first
+│       └── financials_processing.py # Data transformation logic
+│
+├── notebooks/
+│   └── tesla_analysis.ipynb         # EDA, charts, and insights
+│
+├── images/                          # Exported chart images + Power BI screenshot
 │
 ├── requirements.txt
 └── README.md
+```
 
 ---
 
-## Data Pipeline
+##  How the Data Pipeline Works
 
-The project includes a Python pipeline for transforming raw financial and stock market data.
+The pipeline (`src/data/pipeline.py`) runs through 5 sequential stages:
 
-Pipeline stages:
+| Step | Description |
+|------|-------------|
+| 1 | Ingest raw financial and stock CSV files |
+| 2 | Clean and normalize financial data |
+| 3 | Calculate financial metrics (margins, YoY growth, etc.) |
+| 4 | Aggregate daily stock data into yearly summaries |
+| 5 | Export processed datasets to `data_processed/` |
 
-1. Raw data ingestion
-2. Financial data cleaning
-3. Financial metric calculation
-4. Stock data aggregation (yearly)
-5. Export of processed datasets
-
-Pipeline entry point:
-
-src/data/pipeline.py
-
-Financial transformation logic:
-
-src/data/financials_processing.py
+The transformation logic lives in `financials_processing.py` and is invoked by the pipeline orchestrator.
 
 ---
 
-## Analysis
+##  How to Run
 
-Exploratory analysis is performed in:
+### Prerequisites
 
-notebooks/tesla_analysis.ipynb
-
-The notebook generates visualizations and insights using Python.
-
----
-
-## Visualizations
-
-### Tesla Annual Revenue (2008–2023)
-
-![Tesla Revenue](images/revenue_growth.png)
+- Python **3.8+**
+- `pip` package manager
 
 ---
 
-### Tesla Year-over-Year Revenue Growth
+### Step 1 — Clone the repository
 
-![Revenue Growth](images/revenue_growth_yoy.png)
+```bash
+git clone https://github.com/ClebersonFlores/tesla-turnaround-analysis.git
+cd tesla-turnaround-analysis
+```
 
 ---
 
-### Tesla Profitability Margins
+### Step 2 — Create and activate a virtual environment
 
+```bash
+# Create the environment
+python -m venv venv
+
+# Activate — macOS / Linux
+source venv/bin/activate
+
+# Activate — Windows
+venv\Scripts\activate
+```
+
+---
+
+### Step 3 — Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### Step 4 — Run the data pipeline
+
+```bash
+python src/data/pipeline.py
+```
+
+This will read from `data_raw/` and write cleaned outputs to `data_processed/`.
+
+---
+
+### Step 5 — Open the analysis notebook
+
+```bash
+jupyter notebook notebooks/tesla_analysis.ipynb
+```
+
+Run all cells to generate the full set of visualizations and insights.
+
+---
+
+### Step 6 — (Optional) Open the Power BI Dashboard
+
+Open the `.pbix` file (if included) in **Power BI Desktop** using the processed CSVs from `data_processed/` as the data source.
+
+---
+
+##  Visualizations
+
+### Annual Revenue (2008–2023)
+![Revenue Growth](images/revenue_growth.png)
+
+### Year-over-Year Revenue Growth
+![YoY Revenue Growth](images/revenue_growth_yoy.png)
+
+### Profitability Margins
 ![Profit Margins](images/profit_margins.png)
 
----
-
-### Tesla Profitability Turnaround
-
+### Profitability Turnaround
 ![Profit Turnaround](images/profit_turnaround.png)
 
----
-
-### Tesla Revenue vs Stock Price
-
+### Revenue vs. Stock Price
 ![Revenue vs Stock](images/revenue_vs_stock.png)
 
-## Power BI Dashboard
-
-Final dashboard built in Power BI using the processed dataset.
-
+### Power BI Dashboard
 ![Power BI Dashboard](images/Tesla_Turnaround_Analysis.jpg)
 
 ---
 
-## Data Sources
+##  Tech Stack
 
-Financial statements data and historical stock price data were used in the analysis.
-
-Stock market data collected using:
-
-yfinance
-
----
-
-## Environment Setup
-
-Clone the repository:
-
-git clone https://github.com/ClebersonFlores/tesla-turnaround-analysis.git
-
-Navigate to the project directory:
-
-cd tesla-turnaround-analysis
-
-Create a virtual environment:
-
-python -m venv venv
-
-Activate the environment:
-
-Windows
-
-venv\Scripts\activate
-
-Install dependencies:
-
-pip install -r requirements.txt
+| Tool | Purpose |
+|------|---------|
+| Python 3.8+ | Data processing and analysis |
+| Pandas | Data wrangling and transformation |
+| Plotly | Interactive visualizations |
+| yfinance | Historical stock price collection |
+| Jupyter Notebook | Exploratory data analysis |
+| Power BI | Business intelligence dashboard |
 
 ---
 
-## Running the Data Pipeline
+##  Data Sources
 
-Execute the pipeline:
-
-python src/data/pipeline.py
-
-This script processes the raw datasets and generates the processed data used in the analysis.
+- **Tesla Financial Statements** — Revenue, net income, and margin data (2008–2023)
+- **Tesla Stock Price** — Historical daily prices collected via [`yfinance`](https://pypi.org/project/yfinance/), aggregated yearly
 
 ---
 
-## Author
+##  Author
 
-Cleberson Flores  
-Junior Data Analyst
+**Cleberson Flores** — Junior Data Analyst  
+[GitHub Profile](https://github.com/ClebersonFlores)
