@@ -13,27 +13,27 @@ The project implements a data processing pipeline in Python followed by explorat
 
 tesla-turnaround-analysis
 
-│
-├── data_raw/
-│   ├── tesla_financials_raw.csv
-│   └── tesla_stock.csv
-│
-├── data_processed/
-│   ├── tesla_financials_processed.csv
-│   └── tesla_stock_yearly.csv
-│
-├── images/
-│
-├── notebooks/
-│   └── tesla_analysis.ipynb
-│
-├── src/
-│   └── data/
-│       ├── financials_processing.py
-│       └── pipeline.py
-│
-├── requirements.txt
-└── README.md
+ │
+ ├── data_raw/
+ │   ├── tesla_financials_raw.csv
+ │   └── tesla_stock.csv
+ │
+ ├── data_processed/
+ │   ├── tesla_financials_processed.csv
+ │   └── tesla_stock_yearly.csv
+ │
+ ├── images/
+ │
+ ├── notebooks/
+ │   └── tesla_analysis.ipynb
+ │
+ ├── src/
+ │   └── data/
+ │       ├── financials_processing.py
+ │       └── pipeline.py
+ │
+ ├── requirements.txt
+ └── README.md
 
 ---
 
