@@ -170,7 +170,7 @@ Open the `.pbix` file (if included) in **Power BI Desktop** using the processed 
 
 ##  Data Sources
 
-- **Tesla Financial Statements** — Revenue, net income, and margin data (2008–2023)
+- **Tesla Financial Statements** — Annual figures in USD thousands (2008–2023) from [SEC EDGAR](https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json); 2008 from the company's [10-K filing](https://www.sec.gov/Archives/edgar/data/0001318605/000119312511054847/d10k.htm)
 - **Tesla Stock Price** — Historical daily prices collected via [`yfinance`](https://pypi.org/project/yfinance/), aggregated yearly
 
 ---
