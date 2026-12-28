@@ -1,5 +1,5 @@
 import os
-from src.data.financials_processing import process_financials
+from financials_processing import process_financials
 
 def main():
     print("Starting Tesla Turnaround Analysis Pipeline")

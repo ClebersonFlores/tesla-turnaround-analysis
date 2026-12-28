@@ -15,9 +15,13 @@ def process_financials(raw_path: str, processed_path: str):
         financials = financials.sort_values('year').reset_index(drop=True)
         financials['revenue_growth_pct'] = financials['revenue'].pct_change() * 100
 
+    financials['profit_status'] = financials['net_income'].gt(0).map({True: 'Profit', False: 'Loss'})
+
     # Process stock
     stock['year'] = pd.to_datetime(stock['Date']).dt.year
     stock['Close'] = pd.to_numeric(stock['Close'], errors='coerce')
+    # Same period as the financial statements
+    stock = stock[stock['year'] <= financials['year'].max()]
     stock_yearly = stock.groupby('year')['Close'].mean().reset_index()
 
     # Save processed data
