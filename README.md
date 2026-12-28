@@ -11,7 +11,6 @@ This project builds a **Python data pipeline** that processes raw Tesla financia
 - Cleaned, analysis-ready datasets
 - Interactive visualizations using **Plotly**
 - Exploratory analysis in a **Jupyter Notebook**
-- A business intelligence dashboard in **Power BI**
 
 Key questions answered:
 
@@ -42,7 +41,7 @@ tesla-turnaround-analysis/
 ├── notebooks/
 │   └── tesla_analysis.ipynb         # EDA, charts, and insights
 │
-├── images/                          # Exported chart images + Power BI screenshot
+├── images/                          # Exported chart images
 │
 ├── requirements.txt
 └── README.md
@@ -127,12 +126,6 @@ Run all cells to generate the full set of visualizations and insights.
 
 ---
 
-### Step 6 — (Optional) Open the Power BI Dashboard
-
-Open the `.pbix` file (if included) in **Power BI Desktop** using the processed CSVs from `data_processed/` as the data source.
-
----
-
 ##  Visualizations
 
 ### Annual Revenue (2008–2023)
@@ -150,9 +143,6 @@ Open the `.pbix` file (if included) in **Power BI Desktop** using the processed 
 ### Revenue vs. Stock Price
 ![Revenue vs Stock](images/revenue_vs_stock.png)
 
-### Power BI Dashboard
-![Power BI Dashboard](images/Tesla_Turnaround_Analysis.jpg)
-
 ---
 
 ##  Tech Stack
@@ -164,7 +154,6 @@ Open the `.pbix` file (if included) in **Power BI Desktop** using the processed 
 | Plotly | Interactive visualizations |
 | yfinance | Historical stock price collection |
 | Jupyter Notebook | Exploratory data analysis |
-| Power BI | Business intelligence dashboard |
 
 ---
 
